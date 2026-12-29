@@ -1,0 +1,13 @@
+name: h1-outsider
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  h1-outsider:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          C: ${{ secrets.H1_R2_CANARY }}
+          HR: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "H1WF r5-Z actor=$GITHUB_ACTOR head_repo=$HR base=$GITHUB_BASE_REF canary_len=${#C} canary_sha=$(printf %s "$C" | sha256sum | cut -c1-16)"
